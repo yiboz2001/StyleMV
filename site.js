@@ -62,7 +62,7 @@ function openZoom(path,caption,entry=null){
  seen=entry;scale=1;
  $('viewTitle').textContent=caption;$('viewFoot').hidden=!entry;
  $('original').href=path;large.alt=caption;
- if(!modal.open)modal.showModal();
+ if(!modal.open){modal.showModal();scheduleSlide()}
  large.style.width='100%';large.src=path;
  if(large.complete)zoomFit();
 }
@@ -76,7 +76,7 @@ modal.onkeydown=e=>{if(e.key==='ArrowLeft')shiftExample(-1);if(e.key==='ArrowRig
 window.addEventListener('resize',zoomFit);
 for(const btn of all('.zoom'))btn.onclick=()=>openZoom(btn.dataset.image,btn.querySelector('img').alt);
 $('angleDiagram').onclick=e=>{e.preventDefault();openZoom($('angleDiagram').href,'Camera layout · Eight azimuths at two elevations')};
-let item=1, style=3, running=!reduce.matches, onScreen=true, showTimer, heroVersion=0;
+let item=1, style=3, running=true, onScreen=true, showTimer, heroVersion=0, ready=false;
 const order=[3,1,5,4,0,6,2];
 const heroButtons=Array.from({length:6},(_,i)=>{
  const button=document.createElement('button');button.className='tile';button.style.setProperty('--i',i);
@@ -85,46 +85,78 @@ const heroButtons=Array.from({length:6},(_,i)=>{
  $(i===0?'art':i===1?'subject':'generated').append(button);
  return button;
 });
-function playState(){
- const label=running?'Pause style slideshow':'Play style slideshow';
- $('autoplay').title=label;$('autoplay').setAttribute('aria-label',label);$('autoplay').innerHTML=icon(running?'pause':'play');
- clearInterval(showTimer);
- if(running)showTimer=setInterval(()=>{if(onScreen&&!document.hidden&&!modal.open)display(item,order[(order.indexOf(style)+1)%7])},4800);
-}
-const manual=(obj,j)=>{running=false;playState();display(obj,j)};
-function display(i,j){
- const token=++heroVersion;
- const base=url(i,j,true);
- const commit=()=>{
-  if(token!==heroVersion)return;
-  const objectChanged=item!==i;
-  item=i;style=j;$('objects').value=String(i-1);
-  heroButtons.forEach((b,k)=>{
-    b.setAttribute('aria-label','Enlarge '+(k===0?names[i-1][j]:k===1?subjects[i-1]:subjects[i-1]+' view '+(k-1)));
-    b.firstChild.src=base;
-    if(k!==1||objectChanged)appear(b);
-  });
-  for(const b of $('swatches').children)pressed(b,+b.dataset.style===style);
-  $('showcase').setAttribute('aria-label',itemName(i,j));
- };
- if(!$('swatches').children.length||item!==i){
-  const buttons=names[i-1].map((label,k)=>{
-   const b=document.createElement('button');b.className='thumb';b.title=label;b.dataset.style=k;b.setAttribute('aria-label',label);
-   const im=document.createElement('img');im.src=G+number(i)+'-'+k+'-style.webp';im.alt='';b.append(im);
-   b.onclick=()=>manual(i,k);return b;
-  });
-  $('swatches').replaceChildren(...buttons);
+const slideDelay=3200;
+const canPlay=()=>running&&onScreen&&!document.hidden&&!modal.open;
+const progress=$('slideProgress');
+function scheduleSlide(){
+ clearTimeout(showTimer);
+ progress.style.transition='none';
+ progress.style.transform='scaleX(0)';
+ if(!ready||!canPlay())return;
+ if(!reduce.matches){
+  progress.getBoundingClientRect();
+  progress.style.transition='transform '+slideDelay+'ms linear';
+  progress.style.transform='scaleX(1)';
  }
- const pic=new Image();pic.onload=commit;pic.onerror=()=>{if(token===heroVersion)heroButtons.forEach(t=>t.firstChild.src=url(i,j))};pic.src=base;
- if(pic.complete&&pic.naturalWidth){pic.onload=null;commit()}
+ showTimer=setTimeout(()=>{
+  if(!canPlay())return;
+  const next=(order.indexOf(style)+1)%order.length;
+  display(next===0?item%subjects.length+1:item,order[next],true);
+ },slideDelay);
 }
+function playState(){
+ const btn=$('autoplay'),label=running?'Pause':'Play';
+ btn.title=label+' slideshow';
+ btn.setAttribute('aria-label',btn.title);
+ btn.innerHTML=icon(running?'pause':'play')+'<span>'+label+'</span>';
+ scheduleSlide();
+}
+function display(i,j,automatic=false){
+ clearTimeout(showTimer);
+ const token=++heroVersion;
+ const pic=new Image();
+ function commit(src){
+  if(token!==heroVersion||(automatic&&!canPlay()))return;
+  const objectChanged=item!==i;
+  item=i;style=j;ready=true;$('objects').value=String(i-1);
+  heroButtons.forEach((b,k)=>{
+   b.setAttribute('aria-label','Enlarge '+(k===0?names[i-1][j]:k===1?subjects[i-1]:subjects[i-1]+' view '+(k-1)));
+   b.firstChild.src=src;
+   if(k!==1||objectChanged)appear(b);
+  });
+  names[i-1].forEach((label,k)=>{
+   let b=$('swatches').children[k];
+   if(!b){
+    b=document.createElement('button');b.className='thumb';b.dataset.style=k;
+    const im=document.createElement('img');im.alt='';b.append(im);
+    b.onclick=()=>display(item,k);
+    $('swatches').append(b);
+   }
+   b.title=label;b.setAttribute('aria-label',label);pressed(b,k===style);
+   if(objectChanged||!b.firstChild.hasAttribute('src'))b.firstChild.src=G+number(i)+'-'+k+'-style.webp';
+  });
+  $('showcase').setAttribute('aria-label',itemName(i,j));
+  scheduleSlide();
+ }
+ const base=url(i,j,true);
+ pic.onload=()=>commit(base);
+ pic.onerror=()=>commit(url(i,j));
+ pic.src=base;
+ if(pic.complete&&pic.naturalWidth){pic.onload=null;commit(base)}
+}
+document.addEventListener('visibilitychange',scheduleSlide);
+modal.addEventListener('close',scheduleSlide);
 options($('objects'),subjects);
-$('objects').onchange=e=>manual(Number(e.target.value)+1,style);
-$('prevObject').onclick=()=>manual((item+7)%9+1,style);
-$('nextObject').onclick=()=>manual(item%9+1,style);
-$('autoplay').onclick=()=>{running=!running;playState()};
+$('objects').onchange=e=>display(Number(e.target.value)+1,style);
+$('prevObject').onclick=()=>display((item+7)%9+1,style);
+$('nextObject').onclick=()=>display(item%9+1,style);
+$('autoplay').onclick=()=>{
+ running=!running;
+ if(!running&&ready)++heroVersion; // Ignore pending image loads after Pause.
+ playState();
+};
 $('zoomHero').onclick=()=>viewRow(item,style);
-display(item,style);playState();
+playState();display(item,style);
 const stages=[
  ['steps.webp','Paired supervision.','A 2 × 2 render grid fixes the four viewpoints. The style exemplar specifies the appearance. We retain the raw grid, stylized target, style image and caption as a training example.','From rendered objects and style exemplars to StyleMV-300K'],
  ['filter.jpg','Four distinct views.','Two sides of a symmetric object can look nearly identical. A learned scorer uses global attention over DINOv3 features from all four panels to judge whether the set covers the expected viewpoints.','StyleMV-Filter viewpoint scorer with a shared attention block'],
@@ -193,7 +225,7 @@ car.onlostpointercapture=()=>{car.onpointermove=null};
 setInterval(()=>{if(spin&&inFrame&&!document.hidden&&!modal.open)rotate(angle+1)},660);
 if('IntersectionObserver' in window){
  const ob=new IntersectionObserver(entries=>entries.forEach(e=>{
-   if(e.target.id==='explore')onScreen=e.isIntersecting;
+   if(e.target.id==='explore'&&onScreen!==e.isIntersecting){onScreen=e.isIntersecting;scheduleSlide()}
    if(e.target.id==='views'){inFrame=e.isIntersecting;if(inFrame&&!car.dataset.ready){car.dataset.ready='1';for(let j=0;j<16;j++)new Image().src=D+'view-'+(j>>3)+'-'+j%8+'.webp'}}
  }),{rootMargin:'90px'});
  ob.observe($('explore'));ob.observe($('views'));
