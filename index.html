@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>StyleMV: Towards High-Quality Stylized Multi-View Image Generation</title>
+<meta name="description" content="StyleMV generates four views of an object from a style reference, a caption and optionally one content image. Explore 126 examples, the StyleMV-300K dataset and the method. AAAI 2027.">
+<link rel="canonical" href="https://yiboz2001.github.io/StyleMV/">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://yiboz2001.github.io/StyleMV/">
+<meta property="og:title" content="StyleMV · AAAI 2027">
+<meta property="og:description" content="One style reference, four views. Explore 126 examples of stylized multi-view image generation.">
+<meta property="og:image" content="https://yiboz2001.github.io/StyleMV/assets/cover.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="citation_title" content="StyleMV: Towards High-Quality Stylized Multi-View Image Generation">
+<meta name="citation_conference_title" content="AAAI Conference on Artificial Intelligence">
+<meta name="citation_publication_date" content="2027">
+<meta name="citation_author" content="Zhang, Yibo"><meta name="citation_author" content="Sheng, Boyang">
+<meta name="citation_author" content="Dong, Tianyu"><meta name="citation_author" content="Cao, Bingyu">
+<meta name="citation_author" content="Gao, Zhanyin"><meta name="citation_author" content="Wang, Ye">
+<meta name="citation_author" content="Wang, Yilin"><meta name="citation_author" content="Wu, Tieru"><meta name="citation_author" content="Ma, Rui">
+<meta name="citation_pdf_url" content="https://yiboz2001.github.io/StyleMV/assets/StyleMV.pdf">
+<link rel="icon" href="mark.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/serif.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/gallery/01-3.jpg" as="image">
+<link rel="stylesheet" href="style.css">
+<script defer src="site.js"></script>
+</head>
+<body id="top">
+<svg xmlns="http://www.w3.org/2000/svg" class="icons" aria-hidden="true">
+<symbol id="doc" viewBox="0 0 24 24"><path d="M6 2h8l5 5v15H5V2h1ZM14 2v6h5M9 12h6m-6 4h5"/></symbol>
+<symbol id="gh" viewBox="0 0 24 24"><path stroke="none" fill="currentColor" d="M12 .6a11.7 11.7 0 0 0-3.7 22.8c.6.1.8-.2.8-.6v-2.2c-3.3.7-3.9-1.4-3.9-1.4-.5-1.4-1.3-1.7-1.3-1.7-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.7 1.3 3.3 1 .1-.7.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.8 0-1.3.4-2.3 1.2-3.2-.2-.3-.6-1.5.1-3.1 0 0 1-.3 3.3 1.2 1.9-.5 4-.5 5.9 0 2.3-1.5 3.2-1.2 3.2-1.2.7 1.6.3 2.8.2 3.1.7.9 1.2 1.9 1.2 3.2 0 4.5-2.8 5.5-5.4 5.8.5.4.8 1 .8 2.2v3.2c0 .4.2.7.8.6A11.7 11.7 0 0 0 12 .6Z"/></symbol>
+<symbol id="pages" viewBox="0 0 24 24"><path d="M7 2h14v16H7zM3 6v16h14M11 7h6m-6 4h6"/></symbol>
+<symbol id="quote" viewBox="0 0 24 24"><path d="M3 14v-4a4 4 0 0 1 4-4h2v7H3c0 3-1 4-2 5m14-4v-4a4 4 0 0 1 4-4h2v7h-6c0 3-1 4-2 5"/></symbol>
+<symbol id="expand" viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m6 0h5v-5"/></symbol>
+<symbol id="next" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+<symbol id="go" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+<symbol id="pause" viewBox="0 0 24 24"><path stroke-width="3.3" d="M8.5 6v12m7-12v12"/></symbol>
+<symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" d="m7 5 11 7-11 7Z"/></symbol>
+<symbol id="exit" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
+<symbol id="copy" viewBox="0 0 24 24"><path d="M8 8h13v13H8zM4 16H3V3h13v1"/></symbol>
+</svg>
+<a class="skip" href="#explore">Skip to examples</a>
+<nav><div class="wrap bar"><a href="#top" class="brand"><img alt="" width="28" height="28" src="mark.svg">StyleMV</a>
+<div class="links"><a href="#overview">Overview</a><a href="#method">Method</a><a href="#dataset">Dataset</a><a href="#gallery">Gallery</a><a href="#benchmark">Benchmark</a><a href="#citation">Citation</a></div>
+<a href="https://github.com/yiboz2001/StyleMV" class="repo" aria-label="GitHub repository"><svg class="icon"><use href="#gh"/></svg></a></div></nav>
+<main>
+<header class="hero wrap">
+<div class="venue">AAAI 2027</div>
+<h1><span class="word"><em>Style</em>MV</span><span class="subtitle">Towards High-Quality Stylized Multi-View Image Generation</span></h1>
+<div class="authors">
+<span><a href="https://yiboz2001.github.io/">Yibo Zhang</a><sup>1,2*</sup></span>
+<span><a href="https://openreview.net/profile?id=~Boyang_Sheng1">Boyang Sheng</a><sup>1*</sup></span>
+<span><a href="https://openreview.net/profile?id=~Tianyu_Dong6">Tianyu Dong</a><sup>1</sup></span>
+<span><a href="https://openreview.net/profile?id=~Bingyu_Cao1">Bingyu Cao</a><sup>1</sup></span>
+<span><a href="https://openreview.net/profile?id=~Zhanyin_Gao1">Zhanyin Gao</a><sup>1</sup></span>
+<span><a href="https://wangyephd.github.io/">Ye Wang</a><sup>1</sup></span>
+<span><a href="https://openreview.net/profile?id=~Yilin_Wang4">Yilin Wang</a><sup>3</sup></span>
+<span><a href="https://openreview.net/profile?id=~Tieru_Wu1">Tieru Wu</a><sup>1</sup></span>
+<span><a href="https://ruim-jlu.github.io/">Rui Ma</a><sup>1†</sup></span>
+</div>
+<div class="affiliations"><span><sup>1</sup>Jilin University</span><span><sup>2</sup>Shanghai Innovation Institute</span><span><sup>3</sup>Adobe</span></div>
+<div class="credits">* Equal contribution <i></i> † Corresponding author</div>
+<div class="actions">
+<a class="btn solid" href="assets/StyleMV.pdf" target="_blank" rel="noopener"><svg class="icon"><use href="#doc"/></svg>Paper</a>
+<a class="btn" href="assets/StyleMV-Extended.pdf" target="_blank" rel="noopener" title="Full paper with technical and media supplements · 40 pages · 69 MB"><svg class="icon"><use href="#pages"/></svg>Full version</a>
+<a class="btn" href="https://github.com/yiboz2001/StyleMV"><svg class="icon"><use href="#gh"/></svg>GitHub</a>
+<a class="btn" href="#citation"><svg class="icon"><use href="#quote"/></svg>BibTeX</a>
+</div>
+</header>
+<section class="wrap" id="explore" aria-label="Interactive examples from StyleMV">
+<div class="studio">
+<div class="reference-row" id="showcase">
+<div class="source-block"><div class="micro">Style reference</div><div id="art"></div></div>
+<span class="plus">+</span>
+<div class="source-block"><div class="micro">Content image</div><div id="subject"></div></div>
+<span class="arrow"><svg class="icon"><use href="#go"/></svg></span>
+<div class="outputs"><div class="micro">Generated views</div><div class="views" id="generated"></div></div>
+<button class="round expand" id="zoomHero" aria-label="Enlarge current example"><svg class="icon"><use href="#expand"/></svg></button>
+</div>
+<noscript><img class="wide" src="assets/gallery/01-3.jpg" alt="Starry night exemplar, frog traveler, and four stylized views"></noscript>
+<div class="choices">
+<div class="switches"><span class="hint">Style</span><div id="swatches" class="thumbs" role="group" aria-label="Choose a style"></div><button id="autoplay" class="round" title="Pause slideshow" aria-label="Pause slideshow"><svg class="icon"><use href="#pause"/></svg></button></div>
+<div class="object-control"><button id="prevObject" class="round" aria-label="Previous object"><svg class="icon back"><use href="#next"/></svg></button>
+<label class="select"><select id="objects" aria-label="Choose a content object"></select></label>
+<button id="nextObject" class="round" aria-label="Next object"><svg class="icon"><use href="#next"/></svg></button></div>
+</div></div>
+<div class="studio-caption"><span>Choose a style or switch objects to compare four views of the same subject.</span><a class="jump" href="#gallery">Explore all 126 examples <svg class="icon"><use href="#go"/></svg></a></div>
+</section>
+<section id="overview" class="wrap block">
+<p class="kicker">Overview</p><h2>Where does the structure come from?</h2>
+<p class="lead">A style image can tell a model how to paint a scene. It rarely tells the model what an object looks like from behind. StyleMV uses multi-view renders twice, first to build training examples and then to supervise the generator.</p>
+<div class="insights">
+<div><b>01</b><h3>Build the grid together</h3><p>Render one object from four directions. Give the entire grid and a style example to GPT-Image so that each view shares the same visual context.</p></div>
+<div><b>02</b><h3>Check the set of views</h3><p>A plausible image can still repeat a side or borrow a shape from the reference. StyleMV-Filter checks the layout, the object and the viewpoints before training.</p></div>
+<div><b>03</b><h3>Keep the original renders</h3><p>Compare features of the predicted stylized grid with features of the raw views. The raw views provide a reference for shape even when the surface changes.</p></div>
+</div>
+<details><summary>Read the abstract</summary><p id="abstractText">Stylized multi-view image generation supports digital content creation, yet its development is constrained by the lack of large-scale, high-quality stylized multi-view training data. Existing multi-view generation methods mainly rely on real images or renderings of 3D assets with limited artistic diversity, restricting their stylistic expressiveness. Our key insight is that multi-view data and multimodal generative models offer complementary sources of knowledge: the former provide consistent content and viewpoint structure, while the latter contribute broad artistic priors. To turn this complementarity into reliable training supervision, we propose StyleMV-Filter, which detects structural misalignment and content leakage through multimodal reasoning and viewpoint irregularity through a dedicated scorer. Using this pipeline, we construct StyleMV-300K, a large-scale synthetic dataset with over 303K high-quality stylized multi-view images covering 85 fine-grained style categories and 5,114 objects. We further propose StyleMV, a unified framework supporting both text-guided and image-text-guided generation, with a perceptual supervision signal derived from corresponding raw multi-view images. We also establish StyleMV-Bench, a unified benchmark that evaluates both tasks under matched content and style coverage spanning diverse object categories and artistic styles. Extensive experiments show that StyleMV generates high-quality, consistent multi-view images with rich stylistic expression.</p></details>
+</section>
+<section id="method" class="tint"><div class="wrap block">
+<p class="kicker">Method</p><h2>From rendered views to a trained generator</h2>
+<div id="stageTabs" class="pills" role="group" aria-label="Method diagram"><button aria-pressed="true">Data construction</button><button aria-pressed="false">Viewpoint scorer</button><button aria-pressed="false">Generator</button></div>
+<figure class="board"><button class="inspect zoom" id="stageZoom" data-image="assets/diagrams/steps.webp"><img id="diagram" src="assets/diagrams/steps.webp" width="3000" height="949" loading="lazy" alt="Data generation and the three checks in StyleMV-Filter"><span class="round expand"><svg class="icon"><use href="#expand"/></svg></span></button><figcaption><strong id="stageTitle">Paired supervision.</strong> <span id="stageText">A 2 × 2 render grid fixes the four viewpoints. The style exemplar specifies the appearance. We retain the raw grid, stylized target, style image and caption as a training example.</span></figcaption></figure>
+</div></section>
+<section id="dataset" class="wrap block">
+<p class="kicker">Dataset</p><h2>StyleMV-300K</h2>
+<div class="stats"><div><strong>303,576</strong>Stylized grids</div><div><strong>5,114</strong>Objects</div><div><strong>85</strong>Fine-grained styles</div><div><strong>6</strong>Style families</div></div>
+<div class="pairs">
+<div class="familyNav"><p>Explore a training example from each family.</p><div id="families" role="group" aria-label="Select a style family"></div></div>
+<div class="pairBox">
+<div class="groupLabels"><span>Style reference</span><span>Raw views</span><span>Stylized target</span></div>
+<button class="inspect zoom" id="pairZoom" data-image="assets/diagrams/dataset.jpg"><img id="pairImage" src="assets/diagrams/pair-1.webp" width="1545" height="509" alt="Cubist style, raw multi-view drill renderings and stylized target" loading="lazy"><span class="round expand"><svg class="icon"><use href="#expand"/></svg></span></button>
+<div class="pairFoot"><strong id="category">Cubist Graffiti Illustration</strong><span id="count">77,646 grids in this family</span></div>
+</div></div>
+<p class="resource"><a href="assets/StyleMV-300K-counts.csv" download>Download counts for all 85 styles ↓</a> &nbsp; The full training set and model code are not included in this release.</p>
+</section>
+<section id="gallery" class="tint"><div class="wrap block">
+<p class="kicker">Results</p><h2>126 examples, two generation tasks</h2>
+<p class="intro">Both tasks take a caption and a style image. In the image-text setting, a single content image also specifies the object. Select any row to inspect the original detail.</p>
+<div class="galleryControl"><div class="pills" id="modes" role="group" aria-label="Generation task"><button aria-pressed="true">Image + text</button><button aria-pressed="false">Text-guided</button></div>
+<div class="object-control"><button class="round" id="pageBack" aria-label="Previous set"><svg class="icon back"><use href="#next"/></svg></button><label class="select"><select id="sets" aria-label="Select a set"></select></label><button class="round" id="pageForward" aria-label="Next set"><svg class="icon"><use href="#next"/></svg></button></div></div>
+<div class="gallerySheet"><div class="groupLabels" id="galleryLabels"></div><div id="rows"></div></div>
+<div class="studio-caption"><span id="position" aria-live="polite"></span><button class="jump" id="nextSet">Next set <svg class="icon"><use href="#go"/></svg></button></div>
+</div></section>
+<section id="benchmark" class="wrap block">
+<p class="kicker">StyleMV-Bench</p><h2>What changes across viewpoints?</h2>
+<p class="intro">The benchmark pairs 50 objects with 60 style references, giving 3,000 cases for each task. Compare the marked examples below. The black boxes identify missing or repeated views in the GPT-Image outputs.</p>
+<button class="zoom inspect" data-image="assets/diagrams/comparisons.webp"><img src="assets/diagrams/comparisons.webp" alt="Comparison of StyleMV, GPT-Image, OmniStyle and StyleShot in six examples" loading="lazy" width="3300" height="1120"><span class="round expand"><svg class="icon"><use href="#expand"/></svg></span></button>
+<div class="benchmarkText"><div><h3>Consistency across views</h3><p>For each grid, we reconstruct a 3D proxy with the same frozen TRELLIS model. CLIP-MV and SSIM measure how closely its four renders match the generated views.</p></div><div><h3>Content and style</h3><p>CLIP measures alignment with the caption or the content image. CSD measures similarity to the style exemplar. A separate study asks participants to rank the four methods together.</p></div></div>
+<a class="jump" href="assets/StyleMV.pdf#page=7" target="_blank" rel="noopener">See quantitative results in Table 1 <svg class="icon"><use href="#go"/></svg></a>
+</section>
+<section class="tint" id="views"><div class="wrap block">
+<div class="turntable"><div><p class="kicker">Camera control</p><h2>Beyond four views</h2><p class="intro">Four grids cover eight azimuths at two elevations. The first grid anchors the appearance. A second grid shifts the camera by 45°, and the two elevated grids reuse their lower counterparts as references.</p>
+<a class="jump" href="assets/diagrams/angles.jpg" id="angleDiagram">See the complete 16-view layout <svg class="icon"><use href="#expand"/></svg></a></div>
+<div class="turnbox">
+<div class="between"><span class="micro">Elevation</span><button id="spin" class="round" aria-label="Pause rotation"></button><div class="pills" role="group" aria-label="Elevation" id="levels"><button aria-pressed="true">0°</button><button aria-pressed="false">30°</button></div></div>
+<div class="rotor"><button class="round" id="rotateBack" aria-label="Rotate left"><svg class="icon back"><use href="#next"/></svg></button><img id="car" draggable="false" src="assets/diagrams/view-0-1.webp" alt="A knitted racing car viewed at 45 degrees" width="255" height="221" loading="lazy"><button class="round" id="rotateNext" aria-label="Rotate right"><svg class="icon"><use href="#next"/></svg></button></div>
+<label class="range"><span>Azimuth</span><input id="angle" type="range" min="0" max="7" step="1" value="1"><output for="angle" id="degrees">45°</output></label></div></div>
+</div></section>
+<section id="citation" class="wrap block">
+<div class="between"><h2>Citation</h2><button class="btn" id="copy"><svg class="icon"><use href="#copy"/></svg><span aria-live="polite">Copy BibTeX</span></button></div>
+<pre id="bib"><code>@inproceedings{zhang2027stylemv,
+  title     = {{StyleMV}: Towards High-Quality Stylized Multi-View Image Generation},
+  author    = {Zhang, Yibo and Sheng, Boyang and Dong, Tianyu and Cao, Bingyu and
+               Gao, Zhanyin and Wang, Ye and Wang, Yilin and Wu, Tieru and Ma, Rui},
+  booktitle = {Proceedings of the AAAI Conference on Artificial Intelligence},
+  year      = {2027}
+}</code></pre>
+</section>
+</main>
+<footer><div class="wrap between"><span>StyleMV &nbsp; · &nbsp; AAAI 2027</span><a href="#top">Back to top ↑</a></div></footer>
+<dialog id="viewer" aria-labelledby="viewTitle">
+<div class="bar"><strong id="viewTitle">View details</strong><div class="tools"><button id="zMinus" class="round" aria-label="Zoom out">−</button><button id="zPlus" class="round" aria-label="Zoom in">+</button><a id="original" target="_blank" rel="noopener">Original ↗</a><button id="dismiss" class="round" aria-label="Close viewer"><svg class="icon"><use href="#exit"/></svg></button></div></div>
+<div class="viewport" id="viewport"><img id="large" alt=""></div>
+<div class="viewFoot" id="viewFoot"><button class="round" id="lastExample" aria-label="Previous example"><svg class="icon back"><use href="#next"/></svg></button><span id="imageNumber" aria-live="polite"></span><button class="round" id="nextExample" aria-label="Next example"><svg class="icon"><use href="#next"/></svg></button></div>
+</dialog>
+</body></html>
