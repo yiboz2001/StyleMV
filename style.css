@@ -122,3 +122,9 @@ dialog .bar{padding:12px;gap:8px}dialog .bar strong{font-size:14px}dialog .bar .
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important;animation:none!important}}
 
 @media(max-width:370px){.switches{gap:7px}.thumbs{gap:5px}.thumb{width:7.2vw;height:7.2vw}}
+#syncBox{background:#fff;border:1px solid var(--line);border-radius:var(--rad);padding:18px 22px 24px;margin-bottom:18px}
+#syncBox .pills button{font-size:12px;padding:5px 12px}
+#syncViews{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));margin-top:20px;gap:7px}
+#syncViews .tile img:last-child{width:22%;height:auto;top:auto;left:auto;bottom:3px;right:3px;border-radius:5px;outline:2px solid white}
+#syncViews button:hover{box-shadow:0 0 0 1px #ccd6f0}
+@media(max-width:760px){#syncBox{padding:14px}#syncBox .between{flex-wrap:wrap;gap:8px}#syncViews{display:flex;flex-wrap:wrap;justify-content:center;gap:2%}#syncViews button{width:23%}#syncBox strong{font-size:15px}}

@@ -123,6 +123,10 @@
 <p class="intro">Both tasks take a caption and a style image. In the image-text setting, a single content image also specifies the object. Select any row to inspect the original detail.</p>
 <div class="galleryControl"><div class="pills" id="modes" role="group" aria-label="Generation task"><button aria-pressed="true">Image + text</button><button aria-pressed="false">Text-guided</button></div>
 <div class="object-control"><button class="round" id="pageBack" aria-label="Previous set"><svg class="icon back"><use href="#next"/></svg></button><label class="select"><select id="sets" aria-label="Select a set"></select></label><button class="round" id="pageForward" aria-label="Next set"><svg class="icon"><use href="#next"/></svg></button></div></div>
+<div id="syncBox">
+<div class="between"><strong>Seven styles in sync</strong><div class="object-control"><button id="syncPlay" class="round" aria-label="Pause views"></button><div id="syncAngles" class="pills" role="group" aria-label="View index"><button>01</button><button>02</button><button>03</button><button>04</button></div></div></div>
+<div id="syncViews"></div>
+</div>
 <div class="gallerySheet"><div class="groupLabels" id="galleryLabels"></div><div id="rows"></div></div>
 <div class="studio-caption"><span id="position" aria-live="polite"></span><button class="jump" id="nextSet">Next set <svg class="icon"><use href="#go"/></svg></button></div>
 </div></section>

@@ -187,9 +187,35 @@ group('families',i=>{
 },1);
 let mode=0, set=0;
 const textGroups=['Characters & objects','Everyday objects','Food & technology','Creatures & vehicles','Animals & characters','Objects & animals','Characters & toys','Music & motion','Objects & figures'];
+let phase=3,syncing=!reduce.matches,visibleSync=false;
+function syncDraw(){
+ Array.from($('syncAngles').children).forEach((b,i)=>pressed(b,i===phase));
+ for(const b of $('syncViews').children){
+  const img=b.firstChild;
+  img.style.left=(-100*(phase+2))+'%';
+ }
+ $('syncPlay').innerHTML=icon(syncing?'pause':'play');
+ $('syncPlay').setAttribute('aria-label',syncing?'Pause views':'Play views');
+}
+function syncGroup(i){
+ $('syncBox').hidden=i>9;
+ if(i>9)return;
+ const tiles=names[i-1].map((title,j)=>{
+  const b=document.createElement('button');b.className='tile';b.title=title;b.setAttribute('aria-label','See all four views in '+title);
+  const img=document.createElement('img');img.alt='';img.loading='lazy';img.src=url(i,j);
+  const ref=document.createElement('img');ref.src=G+number(i)+'-'+j+'-style.webp';ref.alt='';ref.loading='lazy';
+  b.append(img,ref);b.onclick=()=>viewRow(i,j);return b
+ });
+ $('syncViews').replaceChildren(...tiles);syncDraw()
+}
+$('syncPlay').onclick=()=>{syncing=!syncing;syncDraw()};
+Array.from($('syncAngles').children).forEach((b,i)=>b.onclick=()=>{syncing=false;phase=i;syncDraw()});
+if('IntersectionObserver' in window)new IntersectionObserver(es=>{visibleSync=es[0].isIntersecting}).observe($('syncBox'));
+else visibleSync=true;
+setInterval(()=>{if(visibleSync&&syncing&&!mode&&!document.hidden&&!modal.open){phase=(phase+1)%4;syncDraw()}},1300);
 function showSet(n){
  set=(n+9)%9;const i=mode*9+set+1;
- $('sets').value=String(set);
+ syncGroup(i);$('sets').value=String(set);
  $('galleryLabels').innerHTML=mode?'<span>Style + prompt</span><span>Generated views</span>':'<span>Style</span><span>Content</span><span>Generated views</span>';
  $('galleryLabels').style.gridTemplateColumns=mode?'1fr 4fr':'1fr 1fr 4fr';
  const rows=Array.from({length:7},(_,j)=>{
